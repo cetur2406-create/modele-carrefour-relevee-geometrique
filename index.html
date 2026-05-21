@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modèle Carrefour - Relevée Géométrique</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 Analyseur de Carrefours - Relevée Géométrique</h1>
+            <p>Analysez vos plans de carrefours et générez des schémas professionnels</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Section Upload -->
+            <section class="upload-section">
+                <h2>1️⃣ Importer un document</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" hidden>
+                    <div class="upload-icon">📁</div>
+                    <p>Glissez-déposez votre PDF ou image JPG ici</p>
+                    <p class="upload-hint">ou cliquez pour sélectionner un fichier</p>
+                </div>
+                <div id="fileInfo" class="file-info" style="display:none;">
+                    <p>Fichier chargé : <strong id="fileName"></strong></p>
+                </div>
+            </section>
+
+            <!-- Section Entrée Manuelle -->
+            <section class="input-section">
+                <h2>2️⃣ Ou entrez les données manuellement</h2>
+                
+                <div class="form-group">
+                    <label for="carrefourName">Nom du carrefour :</label>
+                    <input type="text" id="carrefourName" placeholder="Ex: Carrefour 28" value="Carrefour 28">
+                </div>
+
+                <div class="form-group">
+                    <label for="carrefourType">Type de carrefour :</label>
+                    <select id="carrefourType">
+                        <option value="auto">Détection automatique</option>
+                        <option value="3branches">3 branches (T)</option>
+                        <option value="4branches">4 branches (Croix)</option>
+                        <option value="giratoire">Giratoire/Rond-point</option>
+                        <option value="5branches">5+ branches</option>
+                    </select>
+                </div>
+
+                <div class="branches-container">
+                    <h3>Branches et distances (mètres)</h3>
+                    <div id="branchesInput"></div>
+                    <button id="addBranchBtn" class="btn-secondary">+ Ajouter une branche</button>
+                </div>
+
+                <button id="analyzeBtn" class="btn-primary">Analyser et générer le schéma</button>
+            </section>
+
+            <!-- Section Résultats -->
+            <section id="resultsSection" class="results-section" style="display:none;">
+                <h2>3️⃣ Résultats et Schéma</h2>
+                
+                <div class="results-info">
+                    <div class="info-box">
+                        <h3>Classification</h3>
+                        <p id="classification">-</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Nombre de branches</h3>
+                        <p id="branchCount">-</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Distance totale</h3>
+                        <p id="totalDistance">-</p>
+                    </div>
+                </div>
+
+                <div class="schematic-container">
+                    <h3>Schéma du carrefour</h3>
+                    <canvas id="schemaCanvas" width="600" height="600"></canvas>
+                </div>
+
+                <div class="details-container">
+                    <h3>Détails des branches</h3>
+                    <table id="branchesTable">
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Distance (m)</th>
+                                <th>Direction</th>
+                            </tr>
+                        </thead>
+                        <tbody id="branchesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="actions">
+                    <button id="downloadBtn" class="btn-primary">⬇️ Télécharger le schéma (PNG)</button>
+                    <button id="printBtn" class="btn-secondary">🖨️ Imprimer</button>
+                    <button id="resetBtn" class="btn-secondary">🔄 Réinitialiser</button>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>© 2026 - Modèle Carrefour | Relevée Géométrique | v1.0</p>
+        </footer>
+    </div>
+
+    <script src="carrefour-data.js"></script>
+    <script src="carrefour-analyzer.js"></script>
+    <script src="carrefour-renderer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
